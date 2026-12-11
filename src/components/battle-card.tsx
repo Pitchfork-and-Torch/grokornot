@@ -1,5 +1,5 @@
 import { MessageSquare } from "lucide-react";
-import type { BattlePair } from "@/data/types";
+import { packTitle, type BattlePair } from "@/data/types";
 import { cn } from "@/lib/utils";
 
 export function BattleCard({
@@ -23,8 +23,8 @@ export function BattleCard({
         <div className="mb-2 flex items-center gap-2 text-fg-subtle">
           <MessageSquare className="size-3.5" aria-hidden />
           <span className="text-[11px] font-medium uppercase tracking-[0.14em]">Same question</span>
-          <span className="ml-auto rounded-full border border-border bg-bg-subtle px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-fg-muted">
-            {pair.pack}
+          <span className="ml-auto max-w-[46%] truncate rounded-full border border-border bg-bg-subtle px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-fg-muted">
+            {packTitle(pair.pack)}
           </span>
         </div>
         <p className="text-base font-medium leading-snug text-fg sm:text-lg">{pair.question}</p>

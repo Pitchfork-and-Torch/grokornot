@@ -1,4 +1,5 @@
 import { MessageSquare, Sparkles } from "lucide-react";
+import { packTitle, type PackId } from "@/data/types";
 import { cn } from "@/lib/utils";
 
 type RoundCardProps = {
@@ -23,8 +24,8 @@ export function RoundCard({ question, answer, category, cardKey, className }: Ro
           <MessageSquare className="size-3.5 shrink-0" aria-hidden />
           <span className="text-[11px] font-medium uppercase tracking-[0.14em]">Human asked</span>
           {category && (
-            <span className="ml-auto rounded-full border border-border bg-bg-subtle px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-fg-muted">
-              {category}
+            <span className="ml-auto max-w-[46%] truncate rounded-full border border-border bg-bg-subtle px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-fg-muted">
+              {packTitle(category as PackId)}
             </span>
           )}
         </div>

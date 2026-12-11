@@ -155,7 +155,7 @@ export function StatsScreen() {
               )}
             >
               <p className="text-sm font-medium">{b.title}</p>
-              <p className="mt-0.5 text-xs opacity-80">{b.blurb}</p>
+              <p className="mt-0.5 text-xs">{b.blurb}</p>
             </li>
           );
         })}

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { GameShell } from "@/components/game-shell";
 import { useGame } from "@/store/game";
@@ -14,10 +14,13 @@ function Home() {
   const openOnboarding = useGame((s) => s.openOnboarding);
   const startChallenge = useGame((s) => s.startChallenge);
   const phase = useGame((s) => s.phase);
+  const challengeStarted = useRef(false);
 
   useEffect(() => {
     document.documentElement.dataset.theme = lightMode ? "light" : "dark";
     document.documentElement.style.colorScheme = lightMode ? "light" : "dark";
+    const theme = document.querySelector('meta[name="theme-color"]');
+    if (theme) theme.setAttribute("content", lightMode ? "#f6f6f7" : "#070708");
   }, [lightMode]);
 
   useEffect(() => {
@@ -25,11 +28,13 @@ function Home() {
     const params = new URLSearchParams(window.location.search);
     const c = params.get("c");
     if (c) {
+      challengeStarted.current = true;
       startChallenge(c);
-      // clean URL without reload
       window.history.replaceState({}, "", window.location.pathname);
       return;
     }
+    // A shared link should start the deck, not the first-run briefing.
+    if (challengeStarted.current) return;
     if (!onboarded && phase === "home") {
       openOnboarding();
     }

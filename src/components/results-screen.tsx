@@ -44,8 +44,8 @@ export function ResultsScreen() {
   const challengeCode = useMemo(() => makeChallengeCode(pack, score, runSeed, mode), [pack, score, runSeed, mode]);
   const challengeUrl =
     typeof window !== "undefined"
-      ? `${window.location.origin}${window.location.pathname}?c=${challengeCode}`
-      : `?c=${challengeCode}`;
+      ? `${window.location.origin}${window.location.pathname}?c=${encodeURIComponent(challengeCode)}`
+      : `?c=${encodeURIComponent(challengeCode)}`;
 
   const shareText = buildShareText({
     mode,

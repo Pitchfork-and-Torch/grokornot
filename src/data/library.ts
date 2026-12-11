@@ -439,9 +439,16 @@ export function shuffleWithSeed<T>(arr: T[], seed: number): T[] {
   return a;
 }
 
+/** Classic deals this many rounds, or fewer when a pack is smaller. */
+export const CLASSIC_ROUND_CAP = 12;
+
 export function roundsForPack(pack: PackId): Round[] {
   if (pack === "mixed") return LIBRARY;
-  return LIBRARY.filter((r) => r.pack === pack || r.pack === "mixed");
+  return LIBRARY.filter((round) => round.pack === pack);
+}
+
+export function classicLength(pack: PackId): number {
+  return Math.min(CLASSIC_ROUND_CAP, roundsForPack(pack).length);
 }
 
 export function utcDayKey(d = new Date()): string {
