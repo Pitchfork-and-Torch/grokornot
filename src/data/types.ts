@@ -80,18 +80,23 @@ export const DETECTIVE_MODELS: ModelId[] = [
   "claude",
   "chatgpt",
   "gemini",
+  "kimi",
   "llama",
   "deepseek",
 ];
 
 export const PACKS: PackMeta[] = [
   { id: "mixed", title: "Classic Mix", blurb: "A little of everything  -  the original vibe.", rounds: 12 },
-  { id: "humor", title: "Humor & Wit", blurb: "Roasts, jokes, and cultural nonsense.", rounds: 10 },
+  { id: "humor", title: "Humor & Wit", blurb: "Roasts, jokes, and cultural nonsense.", rounds: 12 },
   { id: "tech", title: "Tech & Coding", blurb: "Stack choices, AI, and engineering takes.", rounds: 12 },
-  { id: "philosophy", title: "Philosophy & Life", blurb: "Meaning, morality, and big questions.", rounds: 10 },
+  { id: "philosophy", title: "Philosophy & Life", blurb: "Meaning, morality, and big questions.", rounds: 12 },
   { id: "news", title: "News & Current", blurb: "Media, attention, and the present tense.", rounds: 8 },
   { id: "creative", title: "Creative Writing", blurb: "Stories, poems, and voice exercises.", rounds: 8 },
-  { id: "spicy", title: "Edgy / Unfiltered", blurb: "Hot potatoes and culture-war adjacent takes.", rounds: 10 },
-  { id: "science", title: "Science", blurb: "Space, biology, and popular myths.", rounds: 10 },
-  { id: "life", title: "Everyday Life", blurb: "Work, money, friends, and adulting.", rounds: 10 },
+  { id: "spicy", title: "Edgy / Unfiltered", blurb: "Hot potatoes and culture-war adjacent takes.", rounds: 12 },
+  { id: "science", title: "Science", blurb: "Space, biology, and popular myths.", rounds: 12 },
+  { id: "life", title: "Everyday Life", blurb: "Work, money, friends, and adulting.", rounds: 12 },
 ];
+
+export function packTitle(id: PackId): string {
+  return PACKS.find((p) => p.id === id)?.title ?? id;
+}

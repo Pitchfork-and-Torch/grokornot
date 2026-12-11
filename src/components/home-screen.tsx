@@ -166,11 +166,12 @@ export function HomeScreen() {
       )}
 
       <div className="rounded-[var(--radius-xl)] border border-border bg-bg-elevated p-4">
-        <label className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-fg-subtle">
-          <User className="size-3.5" />
+        <label htmlFor="display-name" className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-fg-subtle">
+          <User className="size-3.5" aria-hidden />
           Display name
         </label>
         <input
+          id="display-name"
           type="text"
           value={displayName}
           onChange={(e) => setName(e.target.value)}

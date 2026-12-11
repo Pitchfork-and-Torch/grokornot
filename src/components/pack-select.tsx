@@ -1,4 +1,5 @@
 import { ArrowLeft } from "lucide-react";
+import { classicLength } from "@/data/library";
 import { PACKS } from "@/data/types";
 import { Button } from "@/components/ui/button";
 import { useGame } from "@/store/game";
@@ -18,7 +19,7 @@ export function PackSelect() {
         Home
       </button>
       <h1 className="font-display text-2xl font-semibold tracking-tight text-fg">Classic packs</h1>
-      <p className="mt-2 text-sm text-fg-muted">12 rounds each. Binary Grok / Not.</p>
+      <p className="mt-2 text-sm text-fg-muted">Up to 12 rounds from the pack. Binary Grok / Not.</p>
 
       <div className="mt-6 grid gap-2">
         {PACKS.map((p) => (
@@ -30,7 +31,7 @@ export function PackSelect() {
           >
             <div className="flex items-center justify-between gap-3">
               <p className="font-semibold text-fg">{p.title}</p>
-              <span className="text-xs text-fg-subtle">{p.rounds} rds</span>
+              <span className="text-xs text-fg-subtle">{classicLength(p.id)} rds</span>
             </div>
             <p className="mt-1 text-sm text-fg-muted">{p.blurb}</p>
           </button>

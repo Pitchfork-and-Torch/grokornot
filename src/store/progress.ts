@@ -212,34 +212,40 @@ export const useProgress = create<ProgressState>()(
 
       recordSession: (p) => {
         const s = get();
+        const today = utcDayKey();
+        // Same-day Daily replay keeps the best score and must not inflate
+        // per-model totals that the lifetime round count ignores.
+        const dailyReplay = p.mode === "daily" && s.lastDailyDay === today;
         const modelHits = { ...s.modelHits };
         const packHits = { ...s.packHits };
         let confusion = { ...s.confusion };
 
-        for (const m of p.modelResults ?? []) {
-          const cur = modelHits[m.model] ?? { correct: 0, total: 0 };
-          modelHits[m.model] = {
-            correct: cur.correct + (m.correct ? 1 : 0),
-            total: cur.total + 1,
-          };
-          if (m.pack) {
-            const pc = packHits[m.pack] ?? { correct: 0, total: 0 };
-            packHits[m.pack] = {
-              correct: pc.correct + (m.correct ? 1 : 0),
-              total: pc.total + 1,
+        if (!dailyReplay) {
+          for (const m of p.modelResults ?? []) {
+            const cur = modelHits[m.model] ?? { correct: 0, total: 0 };
+            modelHits[m.model] = {
+              correct: cur.correct + (m.correct ? 1 : 0),
+              total: cur.total + 1,
             };
+            if (m.pack) {
+              const pc = packHits[m.pack] ?? { correct: 0, total: 0 };
+              packHits[m.pack] = {
+                correct: pc.correct + (m.correct ? 1 : 0),
+                total: pc.total + 1,
+              };
+            }
+            const g = m.guessLabel.toLowerCase();
+            let guessKey: ModelId | "grok_bin" | "not_bin" = "not_bin";
+            if (g === "grok") guessKey = "grok_bin";
+            else if (g === "not" || g === "a" || g === "b" || g === "left" || g === "right")
+              guessKey = m.correct ? "grok_bin" : "not_bin";
+            else if (
+              ["claude", "chatgpt", "gemini", "kimi", "llama", "deepseek", "grok"].includes(g)
+            ) {
+              guessKey = g as ModelId;
+            }
+            confusion = bumpConfusion(confusion, m.model, guessKey);
           }
-          const g = m.guessLabel.toLowerCase();
-          let guessKey: ModelId | "grok_bin" | "not_bin" = "not_bin";
-          if (g === "grok") guessKey = "grok_bin";
-          else if (g === "not" || g === "a" || g === "b" || g === "left" || g === "right")
-            guessKey = m.correct ? "grok_bin" : "not_bin";
-          else if (
-            ["claude", "chatgpt", "gemini", "kimi", "llama", "deepseek", "grok"].includes(g)
-          ) {
-            guessKey = g as ModelId;
-          }
-          confusion = bumpConfusion(confusion, m.model, guessKey);
         }
 
         let dailyStreak = s.dailyStreak;
@@ -248,7 +254,6 @@ export const useProgress = create<ProgressState>()(
         let lastDailyScore = s.lastDailyScore;
 
         if (p.mode === "daily") {
-          const today = utcDayKey();
           if (lastDailyDay !== today) {
             const yesterday = prevUtcDayKey(today);
             dailyStreak = lastDailyDay === yesterday ? dailyStreak + 1 : 1;
@@ -262,7 +267,6 @@ export const useProgress = create<ProgressState>()(
           lastDailyDay = today;
         }
 
-        const dailyReplay = p.mode === "daily" && s.lastDailyDay === utcDayKey();
         const patch: Partial<ProgressState> = {
           xp: s.xp + (dailyReplay ? 0 : safeInt(p.xpGained)),
           totalRounds: s.totalRounds + (dailyReplay ? 0 : safeInt(p.total)),

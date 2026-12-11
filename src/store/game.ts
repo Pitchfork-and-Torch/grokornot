@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import {
   BATTLES,
+  CLASSIC_ROUND_CAP,
   LIBRARY,
   daySeed,
   hashSeed,
@@ -82,7 +83,7 @@ type GameState = {
   finishToResults: () => void;
 };
 
-const CLASSIC_SIZE = 12;
+const CLASSIC_SIZE = CLASSIC_ROUND_CAP;
 const DAILY_SIZE = 12;
 const DETECTIVE_SIZE = 10;
 const BATTLE_SIZE = 8;
